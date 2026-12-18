@@ -703,7 +703,7 @@
     <div class="tags" id="modalTags"></div>
     <p id="modalDesc"></p>
     <div class="signature" id="modalSignature"></div>
-    <div class="concept-note">This Album is a preview frame: the live concept will open from the “View concept” button once it ships. Until then, copy the concept details to include in your message.</div>
+    <div class="concept-note">Shipped concepts open live from the “View concept” button. For concepts still in the studio, copy the details to include in your message.</div>
     <div class="actions">
       <button class="btn btn-grad" id="modalView">View concept</button>
       <button class="btn btn-copy" id="modalCopy">Copy details</button>
@@ -751,11 +751,11 @@
   var SAMPLES = [
     { code:"BX-01", name:"Bac Xiu Night Café", type:"web", industry:"cafe", industryLabel:"Café / Restaurant",
       styleTags:["Dark editorial","Morphing cursor"], visual:"m1", typeWord:"Night Café", typeClass:"t-serif",
-      desc:"A late-night café website: espresso-dark stage, oversized cream type, a glass that grows as you scroll and a menu that reveals tilted photos on hover.",
+      url:"samples/bx-01/", desc:"A late-night café website: espresso-dark stage, oversized cream type, and The Pour — condensed milk, fresh milk, ice and robusta fly in one by one and brew the glass as you scroll.",
       short:"Dark, cinematic café site with a morphing cursor and stacked story cards.",
-      signature:"Cursor morphs into a “TASTE” disc + brewing-process cards stack on scroll.",
+      signature:"The Pour: each ingredient flies in and brews the glass on scroll + cursor morphs into a “TASTE” disc over the photo menu.",
       strength:"Atmosphere first: the dark stage makes every photo glow like a spotlight, so a small café feels like a destination.",
-      points:["Cinematic dark stage","Morphing cursor","Stacked story cards"] },
+      points:["Cinematic dark stage","Scroll-brewed glass","Morphing cursor"] },
     { code:"BX-02", name:"Bac Xiu App", type:"app", industry:"app", industryLabel:"App",
       styleTags:["Pastel","Layer split"], visual:"m2", typeWord:"your taste", typeClass:"t-round",
       desc:"A product page for a brew-to-taste app: warm bright background, pastel ingredient chips floating around the phone, focus-and-blur ingredient picking.",
@@ -931,7 +931,7 @@
   }
   function copySample(s, btn){
     var text = "Album Studio · " + s.code + " " + s.name + " (" + s.industryLabel + ") — " +
-      s.signature + " [Concept preview: live demo link attaches here]";
+      s.signature + (s.url ? " Live: https://dloc03.github.io/web-app-album-portal-templates/" + s.url : " [Concept preview: live demo link attaches here]");
     function done(){
       showToast("Copied " + s.code + " details — paste them into your message.");
       if(btn){
@@ -983,6 +983,7 @@
   });
   document.getElementById("modalView").addEventListener("click", function(){
     if(!current) return;
+    if(current.url){ window.location.href = current.url; return; }
     showToast(current.soon
       ? current.code + " is still in the studio — it opens when it ships."
       : "Preview frame: the live " + current.code + " demo link attaches to this button.");

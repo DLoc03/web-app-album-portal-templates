@@ -8,7 +8,7 @@ its own theme and personality.
 
 - `index.html` — the Album Studio page (self-contained, no build step).
 - `samples/` — one folder per sample, added as each concept is built:
-  - `samples/bx-01/` — Bac Xiu Night Café (café / restaurant concept)
+  - `samples/bx-01/` — Bac Xiu Night Café (café / restaurant concept) — **live**: "The Pour", each ingredient flies in and brews the glass on scroll
   - `samples/bx-02/` — Bac Xiu App (mobile app concept)
   - `samples/bx-03/` — Bac Xiu Bottled Shop (e-commerce concept)
   - `samples/bx-04/` — Da Lat Homestay (booking concept)
@@ -18,7 +18,7 @@ its own theme and personality.
 - Album layout: provisionally approved, English copy throughout.
 - Sample preview images on the album are mockups for now; each will be
   replaced with a draft/screenshot of the real sample once it is built.
-- Demo links are placeholders until the corresponding sample ships.
+- BX-01 is live and linked from the Album card; other demo links are placeholders until those samples ship.
 
 ## Viewing locally
 
