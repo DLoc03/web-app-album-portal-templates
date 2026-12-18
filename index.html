@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="dark" />
 <link rel="icon" href="data:," />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
 <title>Album Studio — Web &amp; App Concepts · Dai Loc</title>
 <meta name="description" content="A showcase album of web and app design concepts by Dai Loc: café, app, e-commerce and booking — pick a concept and explore its signature effects." />
 <style>
@@ -14,7 +17,7 @@
     --cyan:#22D3EE; --violet:#7C3AED; --magenta:#EC4899;
     --grad:linear-gradient(92deg,var(--cyan),var(--violet) 52%,var(--magenta));
     --line:rgba(255,255,255,.10);
-    --display:"Space Grotesk","Archivo","Inter Tight",system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    --display:"Inter Tight","Inter",system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
     --sans:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
     --mono:"JetBrains Mono","IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
   }
@@ -28,7 +31,7 @@
   a{color:inherit}
   :focus-visible{outline:3px solid var(--cyan);outline-offset:3px;border-radius:10px}
   .wrap{max-width:1220px;margin:0 auto;padding:0 24px;position:relative;z-index:2}
-  h1,h2,h3{margin:0;font-family:var(--display);font-weight:800;letter-spacing:-.03em;line-height:1.05}
+  h1,h2,h3{margin:0;font-family:var(--display);font-weight:700;letter-spacing:-.04em;line-height:1.02}
   .code,.chip,.tag,.kicker,.filter-count,.stat .num,.mock .bar span,.tagchip,.soon-badge,.cell-label,.foot-links .lbl{font-family:var(--mono)}
   .brand b{font-family:var(--display);letter-spacing:-.02em}
   .giant,.step .ghost{font-family:var(--display)}
@@ -140,6 +143,7 @@
   .mock .bar i:nth-child(3){background:rgba(255,255,255,.28)}
   .mock .bar span{margin-left:8px;font-size:9.5px;font-weight:800;letter-spacing:.2em;color:rgba(255,255,255,.85)}
   .mock .scene{position:absolute;inset:0}
+  .mock img.draft{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}
   .mock .lines{position:absolute;left:16px;bottom:16px;z-index:2;display:grid;gap:7px}
   .mock .lines i{display:block;height:9px;border-radius:99px;background:rgba(255,255,255,.88)}
   .mock .lines i:nth-child(1){width:118px}
@@ -813,6 +817,9 @@
   ];
 
   function mockHTML(o){
+    if(o.img){ return '<div class="mock has-draft"><img class="draft" src="' + o.img + '" alt="" loading="lazy" />' +
+      '<div class="bar"><i></i><i></i><i></i><span>' + o.code + '</span></div>' +
+      (o.tag ? '<span class="tagchip">' + o.tag + '</span>' : "") + '</div>'; }
     var inner = "";
     if(o.visual === "m1"){
       inner = '<div class="orb"></div><div class="cup"><i></i><i></i><i></i></div>';
@@ -855,7 +862,7 @@
       var s = SAMPLES[(c + r * 2) % SAMPLES.length];
       var h = heights[(c * 2 + r) % heights.length];
       seq += '<div class="wall-card" style="height:' + h + 'px">' +
-        mockHTML({visual:s.visual, code:s.code, typeWord:s.typeWord, typeClass:s.typeClass, tag:s.industryLabel, soon:s.soon}) + '</div>';
+        mockHTML({visual:s.visual, img:s.img, code:s.code, typeWord:s.typeWord, typeClass:s.typeClass, tag:s.industryLabel, soon:s.soon}) + '</div>';
     }
     col.innerHTML = seq + seq;
     wallCols.appendChild(col);
@@ -916,7 +923,7 @@
         '</div>' +
       '</div>' +
       '<div class="sample-preview">' + (s.soon ? '<span class="soon-badge">COMING SOON</span>' : "") +
-        mockHTML({visual:s.visual, code:s.code, typeWord:s.typeWord, typeClass:s.typeClass, soon:s.soon}) +
+        mockHTML({visual:s.visual, img:s.img, code:s.code, typeWord:s.typeWord, typeClass:s.typeClass, soon:s.soon}) +
       '</div>';
     grid.appendChild(card);
   });
@@ -1086,7 +1093,7 @@
     b.className = "bento-cell";
     b.type = "button";
     b.setAttribute("aria-label", "Spotlight " + s.code + " " + s.name);
-    b.innerHTML = mockHTML({visual:s.visual, code:s.code, typeWord:s.typeWord, typeClass:s.typeClass}) +
+    b.innerHTML = mockHTML({visual:s.visual, img:s.img, code:s.code, typeWord:s.typeWord, typeClass:s.typeClass}) +
       '<span class="cell-label">' + s.code + " · " + s.name + '</span>';
     b.addEventListener("click", function(){ setBento(i); });
     bentoCells.appendChild(b);
@@ -1095,7 +1102,7 @@
     bentoIdx = (i + featured.length) % featured.length;
     var s = featured[bentoIdx];
     var render = function(){
-      bentoStage.innerHTML = mockHTML({visual:s.visual, code:s.code, typeWord:s.typeWord, typeClass:s.typeClass, tag:s.industryLabel});
+      bentoStage.innerHTML = mockHTML({visual:s.visual, img:s.img, code:s.code, typeWord:s.typeWord, typeClass:s.typeClass, tag:s.industryLabel});
       document.getElementById("bentoCode").textContent = s.code;
       document.getElementById("bentoName").textContent = s.name;
       document.getElementById("bentoDesc").textContent = s.short;
